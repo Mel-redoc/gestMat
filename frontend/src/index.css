@@ -1,0 +1,94 @@
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* ── Tokens jour ───────────────────────── */
+:root {
+  --bg:        #f8fafc;
+  --bg2:       #ffffff;
+  --bg3:       #f1f5f9;
+  --text:      #1e293b;
+  --text2:     #64748b;
+  --text3:     #94a3b8;
+  --border:    #e2e8f0;
+  --accent:    #2563eb;
+  --accent2:   #1d4ed8;
+  --accent-bg: #eff6ff;
+  --success:   #15803d;
+  --success-bg:#f0fdf4;
+  --danger:    #b91c1c;
+  --danger-bg: #fef2f2;
+  --warning:   #92400e;
+  --warning-bg:#fffbeb;
+  --shadow:    rgba(0,0,0,0.06);
+  --trans:     all 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ── Tokens nuit ───────────────────────── */
+[data-theme="dark"] {
+  --bg:        #0f172a;
+  --bg2:       #1e293b;
+  --bg3:       #334155;
+  --text:      #f1f5f9;
+  --text2:     #94a3b8;
+  --text3:     #64748b;
+  --border:    #334155;
+  --accent:    #3b82f6;
+  --accent2:   #2563eb;
+  --accent-bg: #1e3a5f;
+  --success-bg:#052e16;
+  --danger-bg: #450a0a;
+  --warning-bg:#451a03;
+  --shadow:    rgba(0,0,0,0.3);
+}
+
+body {
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: var(--trans);
+}
+
+/* ── Animations globales ───────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.5; }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.anim-fade  { animation: fadeIn  0.4s ease both; }
+.anim-slide { animation: slideIn 0.3s ease both; }
+.anim-scale { animation: scaleIn 0.25s ease both; }
+
+/* ── Scrollbar custom ──────────────────── */
+::-webkit-scrollbar       { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg3); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+
+/* ── Focus visible ─────────────────────── */
+*:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+a { text-decoration: none; color: inherit; }
+button, input, select { font-family: inherit; }
+
+/* ── Stagger delays pour les cards ──────── */
+.delay-1 { animation-delay: 0.05s; }
+.delay-2 { animation-delay: 0.10s; }
+.delay-3 { animation-delay: 0.15s; }
+.delay-4 { animation-delay: 0.20s; }
